@@ -2,52 +2,87 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Demo Shop — тестовый магазин</title>
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Demo Shop — тест удалённого триггера</title>
+
   <style>
     :root {
       font-family: Inter, Arial, sans-serif;
       color: #171717;
       background: #f6f2eb;
     }
-    * { box-sizing: border-box; }
-    body { margin: 0; }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+    }
+
     header {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       padding: 20px 5vw;
-      border-bottom: 1px solid rgba(0,0,0,.09);
-      background: rgba(246,242,235,.94);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.09);
     }
+
     .logo {
       font-size: 24px;
       font-weight: 900;
-      letter-spacing: -.05em;
+      letter-spacing: -0.05em;
     }
-    nav { display: flex; gap: 24px; font-size: 14px; }
-    main { padding: 0 5vw 80px; }
+
+    nav {
+      display: flex;
+      gap: 24px;
+      font-size: 14px;
+    }
+
+    main {
+      padding: 0 5vw 80px;
+    }
+
     .hero {
-      min-height: 66vh;
+      min-height: 64vh;
       display: grid;
-      grid-template-columns: 1.15fr .85fr;
+      grid-template-columns: 1.15fr 0.85fr;
       gap: 44px;
       align-items: center;
       padding: 56px 0;
     }
+
     h1 {
+      max-width: 780px;
       margin: 0 0 20px;
-      max-width: 760px;
       font-size: clamp(50px, 7vw, 104px);
-      line-height: .91;
-      letter-spacing: -.07em;
+      line-height: 0.91;
+      letter-spacing: -0.07em;
     }
+
     .lead {
       max-width: 650px;
       color: #57534e;
       font-size: 19px;
       line-height: 1.5;
     }
+
+    .cart-status {
+      display: inline-flex;
+      margin-top: 22px;
+      padding: 11px 15px;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      border-radius: 999px;
+      background: white;
+      font-weight: 800;
+    }
+
     .visual {
       min-height: 430px;
       display: grid;
@@ -57,82 +92,117 @@
       color: white;
       text-align: center;
       background:
-        radial-gradient(circle at 25% 20%, #d9ff67, transparent 28%),
-        radial-gradient(circle at 72% 76%, #ff78bd, transparent 34%),
+        radial-gradient(
+          circle at 25% 20%,
+          #d9ff67,
+          transparent 28%
+        ),
+        radial-gradient(
+          circle at 72% 76%,
+          #ff78bd,
+          transparent 34%
+        ),
         #5d45ff;
-      box-shadow: 0 32px 90px rgba(74, 55, 214, .24);
+      box-shadow:
+        0 32px 90px rgba(74, 55, 214, 0.24);
     }
-    .visual strong { font-size: 48px; line-height: .95; }
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 26px;
+
+    .visual strong {
+      font-size: 48px;
+      line-height: 0.95;
     }
-    button {
-      border: 0;
-      border-radius: 999px;
-      padding: 14px 20px;
-      font: inherit;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .primary { background: #171717; color: white; }
-    .secondary { background: white; border: 1px solid rgba(0,0,0,.12); }
+
     .products {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 20px;
-      margin-bottom: 48px;
     }
+
     .product {
       padding: 18px;
       border-radius: 24px;
       background: white;
-      box-shadow: 0 16px 42px rgba(0,0,0,.06);
+      box-shadow:
+        0 16px 42px rgba(0, 0, 0, 0.06);
     }
+
     .product-image {
       height: 230px;
-      border-radius: 17px;
       margin-bottom: 16px;
-      background: linear-gradient(140deg, #d9ff67, #5d45ff);
+      border-radius: 17px;
+      background:
+        linear-gradient(
+          140deg,
+          #d9ff67,
+          #5d45ff
+        );
     }
+
     .product:nth-child(2) .product-image {
-      background: linear-gradient(140deg, #ff8ec8, #ffd467);
+      background:
+        linear-gradient(
+          140deg,
+          #ff8ec8,
+          #ffd467
+        );
     }
+
     .product:nth-child(3) .product-image {
-      background: linear-gradient(140deg, #111, #777);
+      background:
+        linear-gradient(
+          140deg,
+          #111111,
+          #777777
+        );
     }
-    .debug {
-      padding: 22px;
-      border-radius: 20px;
+
+    .product-footer {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .product p {
+      margin-bottom: 0;
+    }
+
+    .add-to-cart {
+      flex: 0 0 auto;
+      padding: 12px 16px;
+      border: 0;
+      border-radius: 999px;
       background: #171717;
-      color: #d9ff67;
+      color: white;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
     }
-    .debug h2 { margin: 0 0 14px; color: white; }
-    #event-log {
-      min-height: 150px;
-      max-height: 280px;
-      overflow: auto;
-      white-space: pre-wrap;
-      font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
-    .notice {
-      margin-top: 14px;
-      color: #a8a29e;
-      font-size: 13px;
-    }
+
     @media (max-width: 800px) {
-      nav { display: none; }
-      .hero { grid-template-columns: 1fr; }
-      .visual { min-height: 320px; }
-      .products { grid-template-columns: 1fr; }
+      nav {
+        display: none;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .visual {
+        min-height: 320px;
+      }
+
+      .products {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
+
 <body>
   <header>
     <div class="logo">DEMO SHOP</div>
+
     <nav>
       <span>Новинки</span>
       <span>Каталог</span>
@@ -143,97 +213,120 @@
   <main>
     <section class="hero">
       <div>
-        <h1>Отдельный тестовый сайт</h1>
+        <h1>
+          Виджет управляется удалённо
+        </h1>
+
         <p class="lead">
-          Этот магазин размещается отдельно от игрового виджета. На странице установлен только
-          внешний скрипт — ровно так же он позднее будет подключаться к сайту клиента.
+          На этом сайте установлен только внешний
+          widget.js. Условие запуска хранится отдельно
+          в config.json в репозитории игрового виджета.
         </p>
-        <div class="controls">
-          <button class="primary" id="open-widget">Открыть механику</button>
-          <button class="secondary" id="reset-widget">Сбросить ограничение</button>
+
+        <div
+          class="cart-status"
+          id="cart-status"
+        >
+          В корзине: 0 товаров
         </div>
       </div>
 
       <div class="visual">
-        <strong>Новая<br>коллекция</strong>
+        <strong>
+          Добавьте<br>
+          любой товар
+        </strong>
       </div>
     </section>
 
     <section class="products">
       <article class="product">
         <div class="product-image"></div>
-        <b>Салатовая футболка</b>
-        <p>4 900 ₽</p>
-      </article>
-      <article class="product">
-        <div class="product-image"></div>
-        <b>Розовая сумка</b>
-        <p>7 500 ₽</p>
-      </article>
-      <article class="product">
-        <div class="product-image"></div>
-        <b>Чёрный жакет</b>
-        <p>12 900 ₽</p>
-      </article>
-    </section>
 
-    <section class="debug">
-      <h2>Журнал интеграции</h2>
-      <div id="event-log">Ожидание событий…</div>
-      <div class="notice">
-        Здесь отображаются сообщения, которые приходят из виджета на другом адресе.
-      </div>
+        <div class="product-footer">
+          <div>
+            <b>Салатовая футболка</b>
+            <p>4 900 ₽</p>
+          </div>
+
+          <button
+            class="add-to-cart"
+            data-product="Салатовая футболка"
+          >
+            Добавить
+          </button>
+        </div>
+      </article>
+
+      <article class="product">
+        <div class="product-image"></div>
+
+        <div class="product-footer">
+          <div>
+            <b>Розовая сумка</b>
+            <p>7 500 ₽</p>
+          </div>
+
+          <button
+            class="add-to-cart"
+            data-product="Розовая сумка"
+          >
+            Добавить
+          </button>
+        </div>
+      </article>
+
+      <article class="product">
+        <div class="product-image"></div>
+
+        <div class="product-footer">
+          <div>
+            <b>Чёрный жакет</b>
+            <p>12 900 ₽</p>
+          </div>
+
+          <button
+            class="add-to-cart"
+            data-product="Чёрный жакет"
+          >
+            Добавить
+          </button>
+        </div>
+      </article>
     </section>
   </main>
 
   <!--
-    ЛОКАЛЬНЫЙ ТЕСТ:
-    src="http://localhost:8001/widget.js"
-
-    ПОСЛЕ ПУБЛИКАЦИИ:
-    замените src на адрес опубликованного проекта с виджетом,
-    например https://my-game-widget.vercel.app/widget.js
+    Это единственный код игрового виджета
+    на стороне сайта.
   -->
   <script
     defer
-    src="https://pandanila.github.io/game-widget/widget.js"
-    data-game-path="/game-widget/game.html"
-    data-auto-open="true"
-    data-delay="2500"
-    data-repeat-hours="24">
+    src="https://pandanila.github.io/game-widget/widget.js">
   </script>
 
+  <!--
+    Это обычная логика самого магазина.
+    Она не открывает игровой виджет.
+  -->
   <script>
-    const logElement = document.getElementById("event-log");
+    const cartStatus =
+      document.getElementById("cart-status");
 
-    function writeLog(name, payload = {}) {
-      const time = new Date().toLocaleTimeString();
-      const line = `[${time}] ${name} ${JSON.stringify(payload)}\n`;
-      logElement.textContent =
-        logElement.textContent === "Ожидание событий…"
-          ? line
-          : line + logElement.textContent;
-    }
+    let cartCount = 0;
 
-    window.addEventListener("gamewidget:event", (event) => {
-      writeLog(event.detail.name, event.detail.payload);
-    });
+    document
+      .querySelectorAll(".add-to-cart")
+      .forEach((button) => {
+        button.addEventListener("click", () => {
+          cartCount += 1;
 
-    document.getElementById("open-widget").addEventListener("click", () => {
-      if (!window.GameWidget) {
-        writeLog("error", {
-          message: "widget.js не загрузился. Проверьте адрес скрипта и сервер виджета."
+          cartStatus.textContent =
+            `В корзине: ${cartCount} товаров`;
+
+          button.textContent = "Добавлено";
         });
-        return;
-      }
-      window.GameWidget.open();
-    });
-
-    document.getElementById("reset-widget").addEventListener("click", () => {
-      if (!window.GameWidget) return;
-      window.GameWidget.reset();
-      writeLog("widget_reset");
-    });
+      });
   </script>
 </body>
 </html>
